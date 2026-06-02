@@ -4,6 +4,7 @@ import argparse
 import importlib
 import json
 import sys
+import time
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
@@ -268,6 +269,7 @@ def main() -> int:
 
     scores: list[CaseScore] = []
     for case in cases:
+        print(f"Running test case: {case['id']}...", flush=True)
         raw_result = module.run_agent(
             case["query"],
             provider=args.provider,

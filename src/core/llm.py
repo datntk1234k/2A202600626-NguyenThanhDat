@@ -7,7 +7,7 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 
 def normalize_content(raw: Any) -> str:
@@ -33,13 +33,27 @@ def build_chat_model(
     temperature: float = 0.0,
 ):
     if provider == "google":
-        from langchain_google_genai import ChatGoogleGenerativeAI
+        api_key = os.getenv("GOOGLE_API_KEY")
+        # Nếu dùng API Key bên thứ 3 (shopaikey.com) dạng sk-...
+        if api_key and api_key.startswith("sk-"):
+            from langchain_openai import ChatOpenAI
 
-        return ChatGoogleGenerativeAI(
-            model=model_name or os.getenv("LLM_MODEL", "gemini-2.5-flash"),
-            temperature=temperature,
-            google_api_key=os.getenv("GOOGLE_API_KEY"),
-        )
+            return ChatOpenAI(
+                model=model_name or os.getenv("LLM_MODEL", "gemini-2.5-flash"),
+                temperature=temperature,
+                api_key=api_key,
+                base_url="https://api.shopaikey.com/v1",
+                max_retries=3,
+            )
+        else:
+            from langchain_google_genai import ChatGoogleGenerativeAI
+
+            return ChatGoogleGenerativeAI(
+                model=model_name or os.getenv("LLM_MODEL", "gemini-2.5-flash"),
+                temperature=temperature,
+                google_api_key=api_key,
+                max_retries=3,
+            )
     if provider == "ollama":
         from langchain_ollama import ChatOllama
 

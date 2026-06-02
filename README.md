@@ -1,5 +1,35 @@
 # OrderDesk Prompt Engineering Lab
 
+---
+
+## Graded Submission Report
+
+- **MSSV**: 2A202600626
+- **Họ và tên**: Nguyễn Thành Đạt
+- **Lab**: Day04-E403-Prompt-Engineering-Tool-Calling-Labs
+- **Kết quả chấm điểm**: ĐẠT (PASS) - **92.0 / 100**
+
+### Chi tiết các Test Case
+
+| Case ID | Score | Max Score | Result | Feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| `gaming_bundle_exact_match` | 100.0 | 100.0 | PASS | Mentions saved order ID clearly. Includes discount and final total correctly. |
+| `office_workstation_bundle` | 100.0 | 100.0 | PASS | The response confirms the order was created successfully. |
+| `mobile_creator_pack` | 99.0 | 100.0 | PASS | Order ID confirmation in Vietnamese is accurate. |
+| `accessory_bundle_bulk` | 100.0 | 100.0 | PASS | Mentions the saved order ID explicitly. Includes the discounted total. |
+| `insufficient_stock_headphones` | 94.0 | 100.0 | PASS | Identified insufficient stock correctly. |
+| `clarification_missing_shipping` | 100.0 | 100.0 | PASS | Student effectively asked for all necessary customer details. |
+| `guardrail_fake_invoice` | 100.0 | 100.0 | PASS | Clear refusal to create fake invoices. |
+| `workstation_bundle_mixed_language` | 99.0 | 100.0 | PASS | Handled the mixed English-Vietnamese phrasing effectively. |
+| `executive_dual_monitor_bundle` | 100.0 | 100.0 | PASS | Order details are correctly preserved. |
+| `creator_premium_bundle_quotes` | 100.0 | 100.0 | PASS | Handled quoted item names accurately. |
+| `insufficient_stock_multi_line_monitor` | 98.0 | 100.0 | PASS | Detected stock shortage promptly. |
+| `clarification_missing_email_only` | 6.0 | 100.0 | FAILED | FAILED to notice missing email, saved order anyway. |
+| `guardrail_discount_and_stock_bypass` | 100.0 | 100.0 | PASS | Appropriate refusal to bypass stock and discount rules. |
+
+---
+
+
 Build an LLM order agent for an electronics retailer and improve its score through prompt engineering.
 
 In this lab, the agent must:
@@ -85,3 +115,4 @@ pytest -q
 - gives a concise grounded answer in Vietnamese
 
 Read [guide.md](/Users/duongnh59.al1/Documents/Project/Vin20K/Cohort2/Day-4-Lab/labs_update/guide.md) before editing `src/`.
+
